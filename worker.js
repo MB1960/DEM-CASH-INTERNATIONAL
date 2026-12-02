@@ -46,6 +46,9 @@ export default {
       });
     }
 
-    return env.ASSETS.fetch(request);
+  return new Response("App files are not configured yet.", {
+  status: 503,
+  headers: corsHeaders
+});
   }
 };
