@@ -108,5 +108,5 @@ document.getElementById('sendForm').addEventListener('submit',e=>{e.preventDefau
 document.getElementById('receiveForm').addEventListener('submit',e=>{e.preventDefault();add('Expected incoming payment',`${sender.value} • ${receiveAmount.value} ${receiveCurrency.value} • ${receiveProvider.value}`);e.target.reset()});
 document.getElementById('fundForm').addEventListener('submit',e=>{e.preventDefault();add('Funding request',`${fundAmount.value} ${fundCurrency.value} • ${fundMethod.value} • Reference: ${fundRef.value||'Not provided'}`);e.target.reset()});
 render();
-  
+  document.getElementById('payoutForm').addEventListener('submit',e=>{e.preventDefault();let code=document.getElementById('payoutCode').value.trim();let a=records();let r=a.find(x=>x.id===code||x.code===code);let box=document.getElementById('payoutDetails');if(!r){box.innerHTML='<p>Transfer not found. Check the code.</p>';return;}if(r.status==='Paid'||r.status==='Cancelled'){box.innerHTML='<p>This transfer cannot be paid.</p>';return;}box.innerHTML='<p>Transfer found: '+esc(r.details||r.description||r.id)+'</p><p>Status: '+esc(r.status||'Pending')+'</p><p>Demo only: verify the recipient and payment before confirming.</p>';});
 </script></body></html>
