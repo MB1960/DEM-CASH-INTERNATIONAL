@@ -93,7 +93,8 @@ nav button{background:none;color:white;flex:1;font-size:11px;padding:8px 2px}nav
 <p class="sub">Before launch, we must establish cancellation rules, fees, refund timing, customer support, provider agreements and applicable regulatory requirements.</p>
 </div></section>
 </main>
-<nav><button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button><button data-page="send" onclick="showPage('send')">↗<br>Send</button><button data-page="history" onclick="showPage('history')">▤<br>History</button><button data-page="crypto" onclick="showPage('crypto')">₿<br>Crypto</button><button data-page="help" onclick="showPage('help')">ⓘ<br>Help</button></nav>
+<nav><button class="active" data-page="home" onclick="showPage('home')">⌂<br>Home</button><button data-page="send" onclick="showPage('send')">↗<br>Send</button><button data-page="history" onclick="showPage('history')">▤<br>History</button><button data-page="crypto" onclick="showPage('crypto')">₿<br>Crypto</button><button data-page="help" onclick="showPage('help')">ⓘ<br>Help</button>
+<button data-page="payout" onclick="showPage('payout')">💵<br>Payout</button></nav>
 <script>
 const KEY='dem_cash_demo_requests_v1';
 function records(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
