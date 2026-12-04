@@ -75,7 +75,16 @@ nav button{background:none;color:white;flex:1;font-size:11px;padding:8px 2px}nav
 <label>Mobile number or payment reference (optional)</label><input id="fundRef" placeholder="Never enter PIN or OTP">
 <button class="primary">Create funding request</button></form></div></section>
 
-<section id="history"><h2>Transaction History</h2><p class="sub">Requests saved on this device only; not official payment records.</p><div id="historyList"></div></section>
+<section id="payout">
+<h2>Pay Out</h2>
+<p class="sub">Enter the transfer code provided by the recipient.</p>
+<form id="payoutForm">
+<label>Transfer code</label>
+<input id="payoutCode" type="text" placeholder="Enter transfer code" required>
+<button class="primary" type="submit">Find Transfer</button>
+</form>
+<div id="payoutDetails"></div>
+</section><section id="history"><h2>Transaction History</h2><p class="sub">Requests saved on this device only; not official payment records.</p><div id="historyList"></div></section>
 <section id="crypto"><h2>Crypto</h2><p class="sub">Separate planned feature.</p><div class="panel"><b>Planned assets</b><p>USDT • Bitcoin • Ethereum • Solana • Other supported cryptocurrencies</p><p class="sub">Buying, selling, deposits and withdrawals are disabled in this prototype. No crypto wallet is connected.</p></div></section>
 <section id="help"><h2>Payments & cancellations</h2><div class="panel">
 <h3>Payment status</h3><p class="sub">A request stays pending until a real provider confirms payment through a secure integration. This demo cannot verify payments or mark requests paid.</p>
@@ -99,4 +108,5 @@ document.getElementById('sendForm').addEventListener('submit',e=>{e.preventDefau
 document.getElementById('receiveForm').addEventListener('submit',e=>{e.preventDefault();add('Expected incoming payment',`${sender.value} • ${receiveAmount.value} ${receiveCurrency.value} • ${receiveProvider.value}`);e.target.reset()});
 document.getElementById('fundForm').addEventListener('submit',e=>{e.preventDefault();add('Funding request',`${fundAmount.value} ${fundCurrency.value} • ${fundMethod.value} • Reference: ${fundRef.value||'Not provided'}`);e.target.reset()});
 render();
+  
 </script></body></html>
